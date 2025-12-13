@@ -25,6 +25,9 @@ public/bundle.css.map
 
 dist/
 
+.npmrc
+
+
 # Temporary files
 .DS_Store
 
