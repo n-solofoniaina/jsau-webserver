@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Observations</title>
+    <link rel="stylesheet" href="/bundle.css">
+    <script src="/bundle.js" defer></script>
+</head>
+
+<body>
+
+<h1>Liste des observations</h1>
+
+<ul>
+    <% for (const o of observations) { %>
+        <li>
+            <strong><%= o.texte %></strong>
+
+            <% if (o.image) { %>
+                <br><img src="<%= o.image %>" width="150">
+            <% } %>
+            
+            <form action="/observations/<%= o.id %>" method="POST" style="display:inline;">
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit">Supprimer</button>
+            </form>
+
+            <form action="/observations/<%= o.id %>" method="POST" style="display:inline;">
+                <input type="hidden" name="_method" value="PUT">
+                <input type="text" name="texte" placeholder="Modifier texte">
+                <button type="submit">Modifier</button>
+            </form>
+        </li>
+    <% } %>
+</ul>
+
+<h2>Ajouter une observation</h2>
+
+    <form action="/observations" method="POST" enctype="multipart/form-data">
+        Texte : <input type="text" name="texte" required>
+        <br>
+        Image : <input type="file" name="image">
+        <br>
+        <button type="submit">Ajouter</button>
+    </form>
+
+</body>
+</html>
+
