@@ -13,6 +13,12 @@ import usersRouter from './routes/users.js';
 
 const app = express();
 
+app.use((req, res, next) => {
+      res.set("Cache-Control", "no-store");
+      next();
+});
+
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 

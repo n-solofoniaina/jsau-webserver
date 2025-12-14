@@ -13,6 +13,7 @@ test:
   stage: test
   script:
     - npm ci --cache .npm --prefer-offline
-    - npm run test:ci
     - npm run lint
+    - npm run stylelint
+    - npm run test:ci
     - npm run build 

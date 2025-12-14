@@ -1,25 +1,26 @@
-import { lireToutes, ajouterObservation } from "../routes/index.js";
-import fs from "fs/promises";
-import path from "node:path";
+import request from "supertest";
+import app from "../app.js";
 
-const DATA_DIR = process.env.JSAU_REPOSITORY_DIR_PATH ?? "/tmp/jsau-data";
+describe("Webserver HTML", () => {
+  test("POST /observations accepte x-www-form-urlencoded et renvoie du HTML (ou redirect)", async () => {
+    const res = await request(app)
+      .post("/observations")
+      .type("form") // => application/x-www-form-urlencoded
+      .send({ texte: "Test form" });
 
-const dataFile = path.join(DATA_DIR, "observations.json");
+    expect([200, 302]).toContain(res.status);
 
-beforeEach(async () => {
-      await fs.mkdir(DATA_DIR, { recursive: true });
-      await fs.writeFile(dataFile, "[]");
+    if (res.status === 200) {
+      expect(res.headers["content-type"]).toMatch(/text\/html/);
+    }
+  });
+
+  test("GET /observations renvoie du HTML", async () => {
+    const res = await request(app)
+      .get("/observations")
+      .expect(200);
+
+    expect(res.headers["content-type"]).toMatch(/text\/html/);
+  });
 });
 
-test("ajout observation fonctionne", async () => {
-      const obs = await ajouterObservation("Test Jest", null);
-      expect(obs.texte).toBe("Test Jest");
-
-      const liste = await lireToutes();
-      expect(liste.length).toBe(1);
-});
-
-test("lecture renvoie un tableau", async () => {
-      const liste = await lireToutes();
-      expect(Array.isArray(liste)).toBe(true);
-});
