@@ -7,7 +7,6 @@ Serveur Web du projet JSAU.
 
 ## Démarrage
 
-```bash
 npm install
 npm start
 
