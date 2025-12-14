@@ -23,7 +23,7 @@ app.use(express.urlencoded({ extended: false }));
 //le souci de delete et put
 import methodOverride from "method-override";
 
-app.use(methodOverride((req, res) => {
+app.use(methodOverride((req) => {
         if (req.body && typeof req.body === 'object' && '_method' in req.body) {
         // look in urlencoded POST bodies and delete it
         const method = req.body._method;
